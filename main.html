@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Son Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 80px;
+      padding: 5px;
+      margin: 5px;
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    h2 {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Random Son</h1>
+    <input type="number" id="a" placeholder="a">
+    <input type="number" id="b" placeholder="b">
+    <br>
+    <button onclick="generate()">Chiqar</button>
+    <h2 id="result">—</h2>
+  </div>
+
+  <script>
+    function generate() {
+      let a = parseInt(document.getElementById("a").value);
+      let b = parseInt(document.getElementById("b").value);
+
+      if (isNaN(a) || isNaN(b)) {
+        alert("Iltimos, a va b ni kiriting!");
+        return;
+      }
+
+      if (a > b) {
+        [a, b] = [b, a]; // joyini almashtiradi
+      }
+
+      let random = Math.floor(Math.random() * (b - a + 1)) + a;
+      document.getElementById("result").innerText = random;
+    }
+  </script>
+
+</body>
+</html>
